@@ -1,4 +1,4 @@
-# CineRig Studio — Sprint Progress
+# CineRig Animation Studio — Sprint Progress
 
 Built and verified on: Windows 11, Blender 5.3.0, FFmpeg 9.1, Python 3.14, RTX 5060 Laptop GPU.
 

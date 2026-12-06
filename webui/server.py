@@ -1,4 +1,4 @@
-"""CineRig Studio WebUI backend: a thin JSON API over the spine (schema, config,
+"""CineRig Animation Studio WebUI backend: a thin JSON API over the spine (schema, config,
 asset inspector, pipeline) plus an in-memory, one-render-at-a-time job queue.
 
 Started by run.py on 127.0.0.1 only. Heavy spine modules (Blender, TTS) are
@@ -334,7 +334,7 @@ class RenderRequest(BaseModel):
 # ------------------------------------------------------------------ app
 def create_app(run_pipeline: Optional[Callable] = None) -> FastAPI:
     """run_pipeline: stand-in for core.pipeline.run_pipeline (same signature), used by tests."""
-    app = FastAPI(title="CineRig Studio", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="CineRig Animation Studio", docs_url=None, redoc_url=None, openapi_url=None)
     jobs = JobQueue()
     library: dict = {"cards": None}
     scan_lock, save_lock = threading.Lock(), threading.Lock()
@@ -364,7 +364,7 @@ def create_app(run_pipeline: Optional[Callable] = None) -> FastAPI:
         host = request.headers.get("host", "").rsplit(":", 1)[0]
         origin = request.headers.get("origin")
         if host not in LOCAL_HOSTS or (origin and urlsplit(origin).hostname not in LOCAL_HOSTS):
-            return JSONResponse({"detail": "CineRig Studio only accepts requests from this computer."}, 403)
+            return JSONResponse({"detail": "CineRig Animation Studio only accepts requests from this computer."}, 403)
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-cache"  # re-renders and UI updates must show up
         return response

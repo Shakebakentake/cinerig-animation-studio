@@ -1,5 +1,5 @@
 "use strict";
-/* CineRig Studio front end: one page, three tabs, no framework, no build step.
+/* CineRig Animation Studio front end: one page, three tabs, no framework, no build step.
 
    All state lives in S. The storyboard edits S.doc (the project JSON) in place
    through data-path bindings, so settings this UI does not show (lip-sync
@@ -65,7 +65,7 @@ async function api(method, url, body) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw { detail: "CineRig Studio is not responding. Is the launcher window still open?" };
+    throw { detail: "CineRig Animation Studio is not responding. Is the launcher window still open?" };
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw { status: res.status, detail: data.detail || `Request failed (${res.status}).`, errors: data.errors || [] };
@@ -115,17 +115,17 @@ function renderChips() {
   const chips = [
     [s.blender ? `Blender ${s.blender.version}` : "Blender missing", s.blender ? "ok" : "bad", "Blender",
       s.blender ? `Found at ${s.blender.path}. Blender builds and renders every shot.`
-        : "Blender 4.2 or newer was not found, so nothing can be rendered yet. Install it from blender.org, then close CineRig Studio and start it again."],
+        : "Blender 4.2 or newer was not found, so nothing can be rendered yet. Install it from blender.org, then close CineRig Animation Studio and start it again."],
     [s.ffmpeg ? "FFmpeg" : "FFmpeg missing", s.ffmpeg ? "ok" : "bad", "FFmpeg",
       s.ffmpeg ? "Found. FFmpeg prepares the voices and turns rendered frames into the MP4."
-        : "FFmpeg was not found. Shot stills without dialogue still work, but voices and video need it. Install FFmpeg (on Windows: run \"winget install ffmpeg\"), then start CineRig Studio again."],
+        : "FFmpeg was not found. Shot stills without dialogue still work, but voices and video need it. Install FFmpeg (on Windows: run \"winget install ffmpeg\"), then start CineRig Animation Studio again."],
     [s.rhubarb ? "Rhubarb lip-sync" : "Lip-sync: amplitude fallback", s.rhubarb ? "ok" : "mid", "Lip-sync",
       s.rhubarb ? "Rhubarb Lip Sync is installed: mouths follow the actual sounds of each line."
-        : "Rhubarb Lip Sync is not installed, so mouths open and close with the loudness of the voice. It works, just less precisely. For accurate mouth shapes, download Rhubarb Lip Sync, unzip it into the \"tools\" folder next to run.py and start CineRig Studio again."],
+        : "Rhubarb Lip Sync is not installed, so mouths open and close with the loudness of the voice. It works, just less precisely. For accurate mouth shapes, download Rhubarb Lip Sync, unzip it into the \"tools\" folder next to run.py and start CineRig Animation Studio again."],
     [voices.length ? `Voice: ${nice(voices[0]).replace(/ \(.*/, "")}${voices.length > 1 ? ` +${voices.length - 1}` : ""}` : "Voice: placeholder tones",
       voices.length ? "ok" : "mid", "Voices",
       voices.length ? `Dialogue can be spoken by: ${voices.map(nice).join(", ")}. Pick one under Film settings, or leave it on Automatic.`
-        : "No speech engine was found, so dialogue is voiced with placeholder tones. Timing and lip-sync still work. For real voices install kokoro-onnx (offline) or edge-tts (online) with pip, then start CineRig Studio again."],
+        : "No speech engine was found, so dialogue is voiced with placeholder tones. Timing and lip-sync still work. For real voices install kokoro-onnx (offline) or edge-tts (online) with pip, then start CineRig Animation Studio again."],
   ];
   paint($("#chips"), chips.map(([label, tone, title, help], i) =>
     `<button type="button" class="chip ${tone}" popovertarget="pop-${i}"><i></i>${esc(label)}</button>

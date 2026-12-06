@@ -1,4 +1,4 @@
-"""CineRig Studio launcher:  python run.py [--port N] [--no-browser]
+"""CineRig Animation Studio launcher:  python run.py [--port N] [--no-browser]
 
 Checks the Python packages and external tools (with advice a non-programmer can
 follow), picks a free port, starts the local server and opens the browser.
@@ -30,18 +30,18 @@ def free_port(first: int, tries: int = 50) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Start CineRig Studio in your browser.")
+    ap = argparse.ArgumentParser(description="Start CineRig Animation Studio in your browser.")
     ap.add_argument("--port", type=int, default=8000, help="preferred port; the next free one is used if it is busy")
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")
     args = ap.parse_args()
 
     if sys.version_info < (3, 10):
-        print(f"CineRig Studio needs Python 3.10 or newer (this is {sys.version.split()[0]}). "
+        print(f"CineRig Animation Studio needs Python 3.10 or newer (this is {sys.version.split()[0]}). "
               "Install a newer Python from python.org.")
         return 1
     missing = [m for m in NEEDED if importlib.util.find_spec(m) is None]
     if missing:
-        print(f"CineRig Studio needs these Python packages: {', '.join(missing)}.\n"
+        print(f"CineRig Animation Studio needs these Python packages: {', '.join(missing)}.\n"
               f'Install them with:\n    "{sys.executable}" -m pip install -r "{ROOT / "requirements.txt"}"\n'
               "or double-click start_cinerig.bat, which does it for you.")
         return 1
@@ -54,7 +54,7 @@ def main() -> int:
 
     config.ensure_dirs()
     blender = config.find_blender()
-    print("CineRig Studio")
+    print("CineRig Animation Studio")
     print("  Blender : " + (f"{'.'.join(map(str, blender[1]))}  ({blender[0]})" if blender else
                             "NOT FOUND. Install Blender 4.2 or newer from blender.org. "
                             "The Studio still opens, but it cannot render."))

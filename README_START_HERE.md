@@ -1,6 +1,6 @@
-# CineRig Studio — Start Here
+# CineRig Animation Studio — Start Here
 
-CineRig Studio turns 3D characters, a 3D set and a simple shot list into a finished animated video (MP4) on your own PC. No cloud account, no subscription.
+CineRig Animation Studio turns 3D characters, a 3D set and a simple shot list into a finished animated video (MP4) on your own PC. No cloud account, no subscription.
 
 You need three free programs installed once:
 

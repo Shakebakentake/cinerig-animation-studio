@@ -1,8 +1,8 @@
 @echo off
-rem CineRig Studio: double-click launcher for Windows.
+rem CineRig Animation Studio: double-click launcher for Windows.
 rem Installs the Python packages on first run, then starts run.py (which opens the browser).
 setlocal
-title CineRig Studio
+title CineRig Animation Studio
 cd /d "%~dp0"
 
 set "PY=python"
@@ -21,7 +21,7 @@ if errorlevel 1 (
 
 %PY% -c "import fastapi, uvicorn, pydantic" >nul 2>nul
 if errorlevel 1 (
-    echo First run: installing the Python packages CineRig Studio needs...
+    echo First run: installing the Python packages CineRig Animation Studio needs...
     %PY% -m pip install -r "%~dp0requirements.txt"
     if errorlevel 1 (
         echo.
