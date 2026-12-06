@@ -1,0 +1,29 @@
+# Renders, audio and per-machine state: rebuilt by the Studio
+projects/
+cache/
+examples/*/renders/
+examples/*/audio/
+
+# Third-party tools the user drops in (Rhubarb, Kokoro models)
+tools/*
+!tools/.gitkeep
+
+# User assets: only the generated demo files are part of the repo
+assets/*/*
+!assets/characters/demo_hero.blend
+!assets/characters/demo_hero.glb
+!assets/sets/demo_studio.blend
+*.blend1
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+﻿{
+  "project": {"title": "Demo Short", "aspect_ratio": "16:9", "fps": 24, "render_engine": "EEVEE",
+              "color_look": "Warm Pixar-Style", "subtitles": true},
+  "cast": {"hero": {"asset": "characters/demo_hero.blend", "height_m": 1.7}},
+  "sets": {"studio": {"asset": "sets/demo_studio.blend", "sky": "studio_soft", "lighting": "three_point_soft"}},
+  "shots": [
+    {"id": "s01_wide", "set": "studio", "duration_s": 4.0,
+     "characters": [{"name": "hero", "start": [-2.2, 0.8], "end": [0.0, 0.0],
+                     "clips": [{"action": "walk", "duration_s": 3.0}, {"action": "idle"}]}],
+     "camera": {"move": "wide_establish"}},
+    {"id": "s02_closeup", "set": "studio", "duration_s": 4.0, "emotion": "happy",
+     "characters": [{"name": "hero", "facing_deg": 0.0, "clips": [{"action": "talk_explain"}]}],
+     "dialogue": {"speaker": "hero", "text": "Welcome to CineRig Studio. Let's make a movie!"},
+     "camera": {"move": "closeup_85mm"}},
+    {"id": "s03_orbit", "set": "studio", "duration_s": 4.0, "emotion": "smug",
+     "characters": [{"name": "hero", "facing_deg": 0.0,
+                     "clips": [{"action": "fight_slash", "duration_s": 1.5}, {"action": "idle", "blend_frames": 10}]}],
+     "camera": {"move": "orbit_hero"}}
+  ]
+}

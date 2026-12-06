@@ -1,0 +1,18 @@
+﻿{
+  "project": {"title": "Vertical Drama", "aspect_ratio": "9:16", "fps": 30, "render_engine": "EEVEE",
+              "color_look": "Dark Fantasy", "subtitles": true},
+  "cast": {"hero": {"asset": "characters/demo_hero.blend", "height_m": 1.7}},
+  "sets": {"stage": {"asset": "sets/demo_studio.blend", "sky": "night", "fog_density": 0.01,
+                     "lighting": "dramatic_rim"}},
+  "shots": [
+    {"id": "s01_dolly", "set": "stage", "emotion": "shocked",
+     "characters": [{"name": "hero", "facing_deg": 0.0, "clips": [{"action": "idle"}]}],
+     "dialogue": {"speaker": "hero", "text": "Wait... did you hear that?"},
+     "camera": {"move": "slow_dolly_in"}},
+    {"id": "s02_handheld", "set": "stage", "emotion": "angry",
+     "characters": [{"name": "hero", "facing_deg": 0.0,
+                     "clips": [{"action": "angry_point", "duration_s": 2.0}, {"action": "talk_explain"}]}],
+     "dialogue": {"speaker": "hero", "text": "Whoever is out there, show yourself!"},
+     "camera": {"move": "handheld_tension", "handheld": true}}
+  ]
+}

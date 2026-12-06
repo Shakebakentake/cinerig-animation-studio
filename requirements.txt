@@ -1,0 +1,12 @@
+# CineRig Studio runtime (the WebUI and the host-side pipeline).
+# Blender 4.2+ and FFmpeg are separate programs; see README_START_HERE.md.
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.6
+
+# Optional voices (the Studio falls back to the system voice, then to placeholder tones):
+# kokoro-onnx>=0.4   # offline neural voices
+# edge-tts>=6.1      # online Microsoft voices
+
+# Development:
+# pytest>=8
